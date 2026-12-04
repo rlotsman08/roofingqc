@@ -1,3 +1,7 @@
+# V4.3 validation
+
+`npm run check` and `npm test` passed (14 groups). New tests cover text-only posts, disabled uploads and bundled image allowlist. Tests use mocked database, not live Neon. Cloudflare deployment and browser tests not performed. Historical V4.2 notes below are superseded for R2 features.
+
 # Validation checklist
 
 Local automated results: 13 Node test groups passed using a mock Neon adapter; JavaScript syntax checks passed. Mock SQL does not validate SQL execution or transactions. Chromium launched but navigation failed with ERR_BLOCKED_BY_ADMINISTRATOR. npm registry lookup failed (EAI_AGAIN); no real Wrangler build or lockfile. Static references checked separately.

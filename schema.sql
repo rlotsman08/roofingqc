@@ -23,8 +23,6 @@ CREATE TABLE IF NOT EXISTS account_tokens (token text PRIMARY KEY, user_id integ
 CREATE INDEX IF NOT EXISTS account_tokens_expiry ON account_tokens(expires);
 CREATE TABLE IF NOT EXISTS audit_logs (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor_id integer, actor_role text NOT NULL, action text NOT NULL, target text NOT NULL, created bigint NOT NULL);
 CREATE TABLE IF NOT EXISTS projects (id text PRIMARY KEY, city text NOT NULL, year text NOT NULL, category text NOT NULL, description text NOT NULL, status text NOT NULL, permit text NOT NULL DEFAULT '', image text NOT NULL, image_verified boolean NOT NULL DEFAULT false, source text NOT NULL DEFAULT '', published boolean NOT NULL DEFAULT true);
-CREATE TABLE IF NOT EXISTS media_gc (key text PRIMARY KEY, queued bigint NOT NULL);
-CREATE TABLE IF NOT EXISTS media_pending (key text PRIMARY KEY, owner_id integer NOT NULL, created bigint NOT NULL);
 CREATE INDEX IF NOT EXISTS posts_public ON posts(status,publish_at,created DESC);
 CREATE INDEX IF NOT EXISTS catalog_public ON catalog(kind,published,sort_order,id);
 CREATE INDEX IF NOT EXISTS projects_public ON projects(published,year DESC,id);

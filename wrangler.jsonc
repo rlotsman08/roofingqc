@@ -6,16 +6,9 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*",
-      "/uploads/*"
+      "/api/*"
     ]
   },
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "rqc-media"
-    }
-  ],
   "triggers": {
     "crons": [
       "15 3 * * *"

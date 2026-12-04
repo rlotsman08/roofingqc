@@ -1,3 +1,10 @@
+# V4.3 — No R2
+
+- Worker name rqc; removed R2 binding and runtime operations.
+- Staff posts are text only. Catalog and history select bundled images.
+- Setup normalizes legacy R2 references; legacy media tables retained if already present. Back up existing database first.
+- 14 mocked test groups passed; live deployment untested.
+
 # V4.2 implementation notes
 
 Preserves original lightweight frontend, public navigation, static responsive hero, three roles, and company-specific content. See README.md for new features and remaining work. `migrations-0042.sql` documents the additive migration (also included in schema.sql, applied by setup). No credentials included. `projects-seed.json` contains 25 previously identified permit references, including multiple references to Sabal Gardens. The earlier 38-permit aggregate is not treated as a verified project count. 
