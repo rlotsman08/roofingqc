@@ -79,3 +79,9 @@ Replaced 3D viewer with manual selection and right-side details. Added native co
 
 ## 5.8
 Architectural showroom layout, service detail dialogs, selectable design references and manufacturer visualizer links. No database changes.
+
+## 6.2.0
+Home and Services use six service categories and five roof types from Art’s Roofing navigation, with original descriptions and explicit availability labels. Unverified categories are inquiries, not confirmed offerings. Missing suitable imagery uses neutral placeholders. Backend unchanged.
+
+## 6.3.0
+Reference-inspired full homepage: introduction, experience, six service cards, roofing types, finish comparison, filterable permit portfolio, FAQ and contact. No competitor claims or imagery copied.
