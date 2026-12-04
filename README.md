@@ -1,40 +1,12 @@
-# Roofing Quality Consulting — V4.5
+# Roofing Quality Consulting — V6.18
+Static website: Home, Services, Roofing Materials & Systems. No authentication, database, API, worker script or secrets required. The logo links home. Contact actions use telephone links. Existing external Wikimedia reference photos still require internet access.
 
-Private website concept for RQC, with a lightweight multi-page frontend, one-screen homepage, Cloudflare Worker API, Neon PostgreSQL (no R2 required). No roofing customer testimonials are invented. Website feedback is separate. The historic records and design references must be approved by the company before public release.
+Deploy with `npm install` then `npm run deploy` (Cloudflare Workers static assets). For local preview run `npm run dev` or serve public with a static HTTP server. Use a clean checkout: delete obsolete tracked files before copying this package, preserving .git. This package does not delete any existing cloud database, secrets or schedules; review those separately in Cloudflare and Neon.
 
-## Quick start (Node 22+)
+V6.20: Customer-friendly service descriptions and a searchable material library with comparison. Existing images retained.
 
-1. Run `npm install` (registry access is required; a lockfile could not be generated offline). Commit the generated package-lock.json to your repository.
-2. Create a Neon project and a **staging database branch**, and a verified sender/domain in Resend. Create a Turnstile widget for the staging and production hostnames. Create two distinct cryptographically random secrets (`openssl rand -hex 32`): PASSWORD_PEPPER and VERIFICATION_SECRET. Preserve the password pepper securely; losing it prevents login to version-2 accounts.
-3. Copy `.dev.vars.example` to `.dev.vars`, fill the database URL, sender, secrets, Turnstile keys, and temporary developer bootstrap fields. Never commit `.dev.vars`. Use a unique long developer password. `ALLOW_LOCAL_NO_TURNSTILE=true` is only honored for plain HTTP localhost/127.0.0.1 without a configured secret; never enable it for public use.
-4. Run `npm run setup` on a backed-up database. This applies idempotent schema statements, upgrades V4.1 tables, seeds the initial catalog and 25 historical record references once, and optionally bootstraps a developer account. Remove DEVELOPER_PASSWORD and other bootstrap values after success. Existing emails are not promoted automatically. Existing V4.1 users retain their password hashes and upgrade on a successful sign-in. Existing V4.1 email verification state is preserved.
-5. `npx wrangler login` if deploying locally. Worker name is `rqc`; no R2 bucket or binding is needed.
-6. Use `npm run dev` for local tests. To deploy, set production secrets using `npx wrangler secret put NAME` for DATABASE_URL, RESEND_API_KEY, VERIFICATION_FROM, VERIFICATION_SECRET, PASSWORD_PEPPER, TURNSTILE_SECRET, TURNSTILE_SITE_KEY. Run setup separately against the target database first. `npm run deploy` deploys the Worker and static assets. Configure a custom domain and restrict Turnstile to intended domains.
-7. **Staging is required before public deployment.** Use a Workers plan with adequate CPU budget for password hashing. Benchmark sign-up/sign-in under actual Workers runtime limits. Do not lower hashing settings to fit a performance budget. Test email delivery and reset links against the exact deployed hostname. Test bundled image selection, scheduling, moderation, permission denials, migration and cron cleanup. Verify all history entries and photo rights. Confirm company authorization.
+## V6.21
+Removed material search and introductory sentence; category filters and comparison remain. Added individual material facts and source links to all 25 entries. All call CTAs open an accessible bottom contact dialog with both phone numbers; selecting a number invokes the device dialer. Existing external image references remain unchanged.
 
-## What's new
-- Account profile editing, password changes, single-use reset links, email-change confirmation and account self-deletion (developer accounts protected); account suspension, restore, role changes, account creation and last login timestamps.
-- Mandatory email verification, no SMS verification. Turnstile on signup and password recovery. Server-side write rate limits, feedback limit and recovery-specific limits. Pending unverified users expire after 24 hours. Password hashing uses the Workers-compatible 100,000 PBKDF2-SHA256 iterations plus secret HMAC pepper for new hashes; legacy accounts upgrade. Hashed session tokens, protected cookies, security headers, bounded request bodies. Audit logs record staff management changes (not a tamper-proof transactional log).
-- Staff posts support drafts, publication time and plain-text articles only. Public APIs only return published content; slideshow refreshes every 60 seconds while visible. Staff can edit or delete posts.
-- Staff can edit/publish/order catalog items and create/edit/delete history entries. Projects are in Neon, with permit source, status and reference images selected from bundled assets. 25 seeds from previously collected evidence, not 25 unique roofs. Some permit IDs are unknown; not independently reverified in this upgrade.
-- Feedback users can see and edit their own submissions; editing returns feedback to pending. Staff can reply, publish, hide or delete. All users and guests can read published feedback.
-- No media uploads or R2 operations. Staff select existing bundled WebP images for catalog and history items. Add new image assets through Git and update the allowlists in worker/index.js and public/features.js. Cron cleans expired sessions, tokens and registrations. Public APIs retain 30-second caching.
-
-## Validation
-`npm test` runs the Node mock-adapter Worker tests, including role restrictions, input validation, crypto and selected sign-in behavior. They do not execute PostgreSQL or Cloudflare bindings. `npm run check` checks JavaScript syntax. A local Chromium attempt was blocked by browser navigation policy, so full browser rendering and real integration are unverified. Dependency registry DNS was unavailable; Wrangler and Neon package installation could not be verified here. See TESTING.md and CHANGELOG.md for details.
-
-## Known limitations / launch gates
-- Live Workers, Neon, Turnstile and Resend integration, actual browser/mobile layout and Lighthouse tests remain outstanding. SQL migration needs a staging execution. No source package is certified production-secure.
-- rich-text editing, multi-image galleries, feedback email notifications, complete login history, global instantaneous cache invalidation, and a fully transactional audit trail are not implemented. Account and feedback search is page-local where provided. Catalog reads are bounded at 100 entries, history reads at 1000; larger catalogs need full server-side filtering. Posts are text only. Catalog and history items use bundled images. No payment or roofing contract flow. No fabricated historical customer reviews.
-- A lockfile and automated CI deployment must be added after dependencies can be installed. Deploy only after integration/security checks pass and company grants authorization.
-
-## V4.5 public page fixes
-The logo is compressed to WebP. The homepage uses a downward title-only ticker and a native article dialog. No sample posts are published. Catalog and project pages prefer live API data, honor empty responses, and show a clearly labeled bundled reference snapshot on request failures. Snapshots can be stale: remove or update bundled entries if public reference information changes. To resolve API failures, confirm the Worker runtime DATABASE_URL secret and run npm run setup against the same Neon database. Do not share credentials or reset the database. The Worker remains named rqc and does not require R2.
-
-### V4.6 — BuildZoom profile enrichment
-Back up Neon first. Run `npm run setup` using the same DATABASE_URL as the deployed Worker before pushing V4.6. The additive schema migration adds permit metadata and fills existing matching seed rows once without resurrecting deleted records or altering publication flags. New installations seed the enriched records. Historical source: https://www.buildzoom.com/contractor/roofing-quality-consulting-inc (reviewed December 5, 2026). Twenty sample permits are individually visible; five additional municipal references are retained from prior research. Aggregate activity and valuation figures are third-party snapshots, not live metrics, quotes, or completed-roof counts. Current office address and licensing must be independently confirmed. Historical imagery remains illustrative. New permit metadata is read-only in the existing management editor; core project fields remain editable. No R2 is needed.
-
-### 3D design viewer (V5.6)
-The design configurator loads local OBJ meshes on demand; the selection thumbnails remain schematic. Drag the model or use arrow keys to orbit; use the zoom buttons or focused mouse wheel. The roof surface uses procedural shading and the profile preview uses geometric tile courses. These models are conceptual, not manufacturer CAD or structural designs. No external CDN, R2 bucket or database migration is needed. Regenerate geometry with `python scripts/generate-roof-models.py`.
-
-V5.8: Services and Designs use showroom-v58.js/css. Local visuals are illustrations; external real photographs were not downloaded due to DNS failure. Manufacturer links are independent references, not partnerships.
+## V6.22
+Added About Us with sourced company records, permit examples, contact panel and existing local roofing video. New Pexels video download blocked; external source link included. No backend.

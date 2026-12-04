@@ -1,2 +1,0 @@
-'use strict';
-fetch('/api/me').then(r=>r.ok?r.json():null).then(r=>{if(!r?.user)return;const n=document.getElementById('navaccount');if(!n)return;n.replaceChildren();for(const [title,url] of [...(['developer','administrator'].includes(r.user.Role)?[['Dashboard','dashboard.html']]:[]),['My account','account.html']]){const a=document.createElement('a');a.href=url;a.textContent=title;n.append(a)}}).catch(()=>{});
