@@ -35,3 +35,9 @@ Compatibility decision: Cloudflare Workers has a reported native PBKDF2 iteratio
 - Added a documented roof-system collection to Designs, with links to individual permit records and clear separation from illustrative designs.
 - Rechecked BuildZoom public sample; general gallery is not RQC work. No third-party gallery photos imported.
 - No database schema changes.
+
+## v4.8 visual refinement
+- Added transparent-background RQC logo asset and favicon icon.
+- Updated homepage hero to emphasize company name and roofing capabilities.
+- Refreshed management dashboard layout and styling.
+- Added favicon links across public HTML pages.
