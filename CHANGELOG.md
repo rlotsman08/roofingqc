@@ -85,3 +85,6 @@ Home and Services use six service categories and five roof types from Art’s Ro
 
 ## 6.3.0
 Reference-inspired full homepage: introduction, experience, six service cards, roofing types, finish comparison, filterable permit portfolio, FAQ and contact. No competitor claims or imagery copied.
+
+## 6.4
+Reference-based public layout, service navigation, larger service imagery and RQC credentials section. Original reference styles could not be retrieved.
