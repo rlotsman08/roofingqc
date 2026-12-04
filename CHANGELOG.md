@@ -88,3 +88,8 @@ Reference-inspired full homepage: introduction, experience, six service cards, r
 
 ## 6.4
 Reference-based public layout, service navigation, larger service imagery and RQC credentials section. Original reference styles could not be retrieved.
+
+## 6.5.0
+- Five-second user-selected video and screenshot-based hero.
+- Six image-led hover menu entries with keyboard and touch access.
+- Existing service pages and backend retained.
