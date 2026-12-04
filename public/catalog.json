@@ -60,7 +60,7 @@
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
     "body": "Curved tile silhouette; compare the profile and finish with the existing architecture.",
-    "image": "assets/tile.webp"
+    "image": "assets/design-spanish-barrel-3d.webp"
   },
   {
     "id": "design-2",
@@ -69,7 +69,7 @@
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
     "body": "Discuss tile weight and structural suitability before selecting a concrete product.",
-    "image": "assets/concrete.webp"
+    "image": "assets/design-flat-concrete-3d.webp"
   },
   {
     "id": "design-3",
@@ -78,7 +78,7 @@
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
     "body": "A curved tile appearance inspired by Mediterranean architecture. Compare samples before ordering.",
-    "image": "assets/barrel.webp"
+    "image": "assets/design-s-tile-3d.webp"
   },
   {
     "id": "design-4",
@@ -96,7 +96,7 @@
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history. This color name appears in a 2025 Miami Lakes permit.",
     "body": "The Polar White color is named in permit RFR2024-2675: 3,609 sq ft of tile and flat roofing with two skylights, finalized in 2025. Manufacturer and precise appearance are not established.",
-    "image": "assets/polar.webp"
+    "image": "assets/design-polar-white-3d.webp"
   },
   {
     "id": "design-6",
@@ -105,7 +105,7 @@
     "category": "Shingle",
     "summary": "Discuss shingle profile, color, ventilation and roof preparation. Shingle reroofing is documented in company permit history.",
     "body": "Dark shingle reference; compare profile and color. Documented shingle replacements include Oakland Park in 2025.",
-    "image": "assets/charcoal.webp"
+    "image": "assets/design-charcoal-shingle-3d.webp"
   },
   {
     "id": "design-7",
@@ -114,7 +114,7 @@
     "category": "Shingle",
     "summary": "Discuss shingle profile, color, ventilation and roof preparation. Shingle reroofing is documented in company permit history.",
     "body": "Earth-tone shingle reference; discuss color and product approval.",
-    "image": "assets/brown.webp"
+    "image": "assets/design-warm-brown-shingle-3d.webp"
   },
   {
     "id": "design-8",
@@ -132,7 +132,7 @@
     "category": "Flat",
     "summary": "Discuss drainage, roof slope, existing assembly and suitable membrane. Flat roofing is documented in combined reroof records.",
     "body": "Light low-slope roof reference. Confirm membrane type and drainage with the contractor.",
-    "image": "assets/whiteflat.webp"
+    "image": "assets/design-membrane-roof-3d.webp"
   },
   {
     "id": "design-10",
@@ -141,7 +141,7 @@
     "category": "Flat",
     "summary": "Discuss drainage, roof slope, existing assembly and suitable membrane. Flat roofing is documented in combined reroof records.",
     "body": "Low-slope reference; discuss existing substrate, drainage and membrane selection.",
-    "image": "assets/flat.webp"
+    "image": "assets/design-membrane-roof-3d.webp"
   },
   {
     "id": "design-11",
@@ -150,7 +150,7 @@
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
     "body": "Documented in Miami Lakes and Boca Raton in 2025. Discuss transitions between tile and flat sections.",
-    "image": "assets/tileflat.webp"
+    "image": "assets/design-tile-flat-3d.webp"
   },
   {
     "id": "design-12",
@@ -159,7 +159,7 @@
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
     "body": "Documented in Sunrise and Margate. Discuss drainage and transitions between roof systems.",
-    "image": "assets/shingleflat.webp"
+    "image": "assets/design-shingle-flat-3d.webp"
   },
   {
     "id": "design-13",
@@ -168,6 +168,6 @@
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
     "body": "Two skylights appear in Miami Lakes permit RFR2024-2675. Confirm the proposed skylight model and installation scope.",
-    "image": "assets/skylights.webp"
+    "image": "assets/design-skylight-3d.webp"
   }
 ]

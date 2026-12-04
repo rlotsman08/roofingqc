@@ -25,3 +25,6 @@
   Cache-Control: no-cache
 /interaction-v50.js
   Cache-Control: no-cache
+
+/daylight-v52.css
+  Cache-Control: no-cache

@@ -53,3 +53,9 @@ Compatibility decision: Cloudflare Workers has a reported native PBKDF2 iteratio
 - Distinct navigation, selection, hover, press, release, keyboard focus and disabled states.
 - Shorter headings and introductory copy; preserve business records and attribution.
 - Backend, database schema and R2-free deployment unchanged.
+
+## V5.2 — Daylight refresh
+- Bright responsive roofing background, localized contrast and reduced visual clutter.
+- Restored original catalog IDs and corrected detail-page logos. New concept images are used for matching seed records; no live database writes.
+- Removed fabricated fallback company posts; unavailable feed uses a compact status.
+- Syntax checks and 14 mocked backend tests passed; live deployment and browser rendering not verified.

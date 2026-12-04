@@ -1,0 +1,27 @@
+/* Daylight edition: roof photography remains visible between localized contrast zones. */
+body.home.showcase-home {
+ background-color:#b4c8ce;
+ background-image:linear-gradient(90deg,rgba(8,33,38,.83) 0%,rgba(8,33,38,.65) 25%,rgba(8,33,38,.15) 49%,transparent 65%,rgba(8,33,38,.60) 100%),url(assets/roof-daylight-v52.webp);
+ background-size:cover;background-position:center 47%;background-attachment:scroll;
+}
+body.home.showcase-home header {background:linear-gradient(180deg,#0e3037e6,#0e30375c);}
+body.home.showcase-home .hero-grid {grid-template-columns:minmax(0,1fr) minmax(200px,.34fr);gap:clamp(20px,9vw,145px)}
+body.home.showcase-home .hero-copy {text-shadow:0 2px 12px #061c23b0;}
+body.home.showcase-home .hero-copy h1.hero-brandname {font-size:clamp(2.3rem,min(4.65vw,7.8vh),5.1rem);max-width:15ch;}
+body.home.showcase-home .hero-actions a {text-shadow:none;}
+body.home.showcase-home .ticker-column {text-shadow:0 2px 8px #061c23;}
+body.home.showcase-home .ticker-column .ticker-item {text-shadow:0 1px 6px #061c23,0 2px 12px #061c23;}
+body.showcase-page:not(.home):not(.workspace-v49) {
+ background-color:#183b42;
+ background-image:linear-gradient(180deg,rgba(10,36,41,.49),rgba(10,36,41,.67)),url(assets/roof-daylight-v52.webp);
+ background-size:cover;background-position:center top;background-attachment:fixed;
+}
+body.showcase-page .showcase-hero {text-shadow:0 2px 12px #071f27b0;}
+body.showcase-page .showcase-main :is(.source-note,.evidence-source,.inspiration-heading,.evidence-heading) {text-shadow:0 1px 6px #071f27;}
+body.showcase-page .glass-card,body.showcase-page .glass-soft,body.showcase-page .glass-panel,body.showcase-page .evidence-card {background:#10343bee;backdrop-filter:none;}
+body.showcase-page .data-notice:not(:empty),body.showcase-page #evidenceNotice:not(:empty){font-size:.75rem;color:#fff;background:#10343bd9;border:0;border-radius:6px;padding:3px 8px;width:fit-content;}
+body.showcase-page .design-detail img {object-fit:contain;background:#102e35;aspect-ratio:auto;}
+body.showcase-page .design-card img {object-fit:cover;}
+body.home .ticker-column [hidden]{display:none!important;}
+@media(max-width:980px){body.home.showcase-home .hero-grid{gap:24px;}}
+@media(max-width:650px){body.home.showcase-home{background-image:linear-gradient(180deg,#092125c9 0%,#0921259e 40%,#09212545 70%,#092125a6 100%),url(assets/roof-daylight-mobile-v52.webp);background-position:center 44%;}body.home.showcase-home .hero-grid{grid-template-columns:1fr;gap:12px;}body.home.showcase-home .hero-copy h1.hero-brandname{font-size:clamp(1.85rem,8vw,3rem);}body.showcase-page:not(.home):not(.workspace-v49){background-image:linear-gradient(180deg,#0a242980,#0a2429b5),url(assets/roof-daylight-mobile-v52.webp);background-attachment:scroll;}}
