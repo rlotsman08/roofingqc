@@ -41,3 +41,15 @@ Compatibility decision: Cloudflare Workers has a reported native PBKDF2 iteratio
 - Updated homepage hero to emphasize company name and roofing capabilities.
 - Refreshed management dashboard layout and styling.
 - Added favicon links across public HTML pages.
+
+## 4.9.0 — Navigation and staff workspace
+- Redesigned public header and responsive navigation, with a versioned stylesheet and high-contrast transparent logo.
+- Rebuilt staff workspace with a light content surface, dark sidebar, overview links and API-backed first-page counts (24+ indicates more records may exist).
+- Existing backend and database schema unchanged. No R2 required.
+- Syntax checks and 14 backend tests pass. Live DNS and local browser navigation unavailable in the testing environment; visual layout is not verified.
+
+## V5.0 — Interaction design
+- Shared button styles and delegated press/release events across all HTML pages.
+- Distinct navigation, selection, hover, press, release, keyboard focus and disabled states.
+- Shorter headings and introductory copy; preserve business records and attribution.
+- Backend, database schema and R2-free deployment unchanged.

@@ -19,3 +19,6 @@ Static verification: 35 HTML files; 485 local HTML and seed references checked; 
 JavaScript syntax and 14 existing mocked backend test groups passed. Attempted local Chromium integration tests, but navigation returned ERR_BLOCKED_BY_ADMINISTRATOR before the first page loaded. Live URL was inaccessible from the web tool and DNS resolution failed from the container. No live/browser visual verification claimed. Test in your staging environment: desktop/mobile viewport, ticker motion/hover/focus/pause, article close and Escape, year filters, catalog details, empty API responses and offline snapshot labeling.
 
 V4.6: `npm run check` and all 14 existing mocked Worker test groups passed. The 25 seed records include 20 BuildZoom metadata records; live Neon migration and browser layout were not tested. Metadata fields are read-only in the existing dashboard. Review the public business profile and source dates before launch.
+
+### V5.0
+All 14 existing mocked backend test groups and JavaScript syntax checks passed. Browser interaction/layout test attempted with Chromium and mock API server; local navigation returned ERR_BLOCKED_BY_ADMINISTRATOR, so rendered state and viewport behavior remain unverified. The release animation may be interrupted by navigation or immediate element replacement. No live deployment performed.

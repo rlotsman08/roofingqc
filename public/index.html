@@ -1,85 +1,82 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Roofing Quality Consulting | Home</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png"/>
-  <link rel="apple-touch-icon" href="assets/favicon.png"/>
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="preload" href="assets/hero.webp" as="image" media="(min-width:651px)" fetchpriority="high"/>
-  <link rel="preload" href="assets/hero-mobile.webp" as="image" media="(max-width:650px)" fetchpriority="high"/>
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Roofing Quality Consulting | Home</title>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="assets/favicon.png" rel="apple-touch-icon"/>
+<link href="style.css" rel="stylesheet"/>
+<link as="image" fetchpriority="high" href="assets/hero.webp" media="(min-width:651px)" rel="preload"/>
+<link as="image" fetchpriority="high" href="assets/hero-mobile.webp" media="(max-width:650px)" rel="preload"/>
+<link href="interface-v49.css" rel="stylesheet"/><link href="interaction-v50.css" rel="stylesheet"/></head>
 <body class="home showcase-home">
-  <header class="site-header overlay-header">
-    <a class="brand brand-image" href="index.html" aria-label="Roofing Quality Consulting home">
-      <img src="assets/logo-rqc.webp" alt="Roofing Quality Consulting logo"/>
-    </a>
-    <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-    <nav id="nav">
-      <a aria-current="page" href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="designs.html">Designs</a>
-      <a href="history.html">History</a>
-      <a href="about.html">About</a>
-      <a href="feedback.html">Feedback</a>
-      <div class="navaccount" id="navaccount">
-        <a href="signin.html">Sign In</a>
-        <a class="btn" href="signup.html">Sign Up</a>
-      </div>
-    </nav>
-  </header>
+<header class="site-header overlay-header">
+<a aria-label="Roofing Quality Consulting home" class="brand brand-image" href="index.html">
+<img alt="Roofing Quality Consulting logo" src="assets/logo-rqc-light-v49.webp"/>
+</a>
+<button aria-controls="nav" aria-expanded="false" class="menu">Menu</button>
+<nav id="nav">
+<a aria-current="page" href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="designs.html">Designs</a>
+<a href="history.html">History</a>
+<a href="about.html">About</a>
+<a href="feedback.html">Feedback</a>
+<div class="navaccount" id="navaccount">
+<a href="signin.html">Sign In</a>
+<a class="nav-signup" href="signup.html">Sign Up</a>
+</div>
+</nav>
+</header>
+<main class="hero-shell">
+<section class="hero-grid">
+<div class="hero-copy hero-copy-emphasis">
+<p class="eyebrow light">Hollywood, Florida • Established 2020</p>
+<h1 class="hero-brandname">Roofing Quality Consulting, Inc.</h1>
+<h2 class="hero-capability">Tile · Shingle · Flat Roofing</h2>
+<p class="hero-summary">Roof replacement for homes and multifamily properties.</p>
+<div class="hero-service-pills">
 
-  <main class="hero-shell">
-    <section class="hero-grid">
-      <div class="hero-copy hero-copy-emphasis">
-        <p class="eyebrow light">Hollywood, Florida • Established 2020</p>
-        <h1 class="hero-brandname">Roofing Quality Consulting, Inc.</h1>
-        <h2 class="hero-capability">Tile, Shingle &amp; Flat Roofing Solutions</h2>
-        <p class="hero-summary">Serving residential and multifamily properties with reroofing, roof replacement guidance, combined roof systems, and skylight-compatible roofing solutions.</p>
-        <div class="hero-service-pills">
-          <span>Tile Roofing</span>
-          <span>Shingle Roofing</span>
-          <span>Flat Roofing</span>
-          <span>Multifamily Roofing</span>
-          <span>Combined Systems</span>
-          <span>Skylight Roofing</span>
-        </div>
-        <div class="hero-phones">
-          <a href="tel:+17543411178">(754) 341-1178</a>
-          <a href="tel:+19545992114">(954) 599-2114</a>
-        </div>
-        <div class="hero-evidence">
-          <a href="about.html">105 BuildZoom score</a><span> · </span><a href="history.html">38 reported permitted projects</a>
-        </div>
-        <p class="hero-license">Reported Florida roofing license CCC1332804</p>
-        <div class="hero-actions">
-          <a class="btn" href="services.html">View services →</a>
-          <a class="ghost-link" href="designs.html">Explore roof designs</a>
-        </div>
-      </div>
 
-      <aside class="posts-stage" aria-label="Company posts">
-        <div class="ticker-column"><p class="eyebrow light">Company updates</p><p id="postNotice" role="status"></p>
-          <button class="ticker-arrow" id="tickerUp" aria-label="Previous article">⌃</button>
-          <div class="ticker-viewport" id="tickerViewport">
-            <div class="ticker-track" id="postTicker"></div>
-          </div>
-          <button class="ticker-arrow" id="tickerDown" aria-label="Next article">⌄</button>
-          <button type="button" class="ticker-pause" id="tickerPause">Pause feed</button><p class="ticker-note">Hover or focus to pause · Select a title to read</p>
-        </div>
 
-        <dialog class="article-panel glass-panel" id="postPanel" aria-labelledby="postTitle">
-          <button class="panel-close" id="closePanel" aria-label="Close article">×</button>
-          <p class="article-meta" id="postMeta"></p>
-          <h3 id="postTitle">Loading posts…</h3>
-          <div class="article-body" id="postBody"></div>
-        </dialog>
-      </aside>
-    </section>
-  </main>
-
-  <script defer src="site.js"></script>
-  <script defer src="showcase.js"></script>
-</body>
+<span>Multifamily</span>
+<span>Combined Systems</span>
+<span>Skylights</span>
+</div>
+<div class="hero-phones">
+<a href="tel:+17543411178">(754) 341-1178</a>
+<a href="tel:+19545992114">(954) 599-2114</a>
+</div>
+<div class="hero-evidence">
+<a href="about.html">105 BuildZoom score</a><span> · </span><a href="history.html">38 reported permitted projects</a>
+</div>
+<p class="hero-license">Reported Florida roofing license CCC1332804</p>
+<div class="hero-actions">
+<a class="btn" href="services.html">Our services →</a>
+<a class="ghost-link" href="designs.html">Roof designs →</a>
+</div>
+</div>
+<aside aria-label="Company posts" class="posts-stage">
+<div class="ticker-column"><p class="eyebrow light">Company updates</p><p id="postNotice" role="status"></p>
+<button aria-label="Previous article" class="ticker-arrow" id="tickerUp">⌃</button>
+<div class="ticker-viewport" id="tickerViewport">
+<div class="ticker-track" id="postTicker"></div>
+</div>
+<button aria-label="Next article" class="ticker-arrow" id="tickerDown">⌄</button>
+<button class="ticker-pause" id="tickerPause" type="button">Pause feed</button><p class="ticker-note">Hover to pause · Select to read</p>
+</div>
+<dialog aria-labelledby="postTitle" class="article-panel glass-panel" id="postPanel">
+<button aria-label="Close article" class="panel-close" id="closePanel">×</button>
+<p class="article-meta" id="postMeta"></p>
+<h3 id="postTitle">Loading posts…</h3>
+<div class="article-body" id="postBody"></div>
+</dialog>
+</aside>
+</section>
+</main>
+<script defer="" src="site.js"></script>
+<script defer="" src="showcase.js"></script>
+<script defer="" src="interaction-v50.js"></script></body>
 </html>
