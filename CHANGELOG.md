@@ -1,3 +1,9 @@
+# V6.0
+Fresh navy/ivory/copper company template; split hero, service-first homepage, roof-only reference imagery and mobile layouts. Existing APIs and account pages retained. Images are illustrative, not verified RQC photographs. Five competitor sites inspected; Tiger Team project page inaccessible.
+# V5.9 — Company introduction
+
+Six public marketing pages redesigned. Private account and backend retained. Roofing illustrations are not verified project photographs. Public service and system copy is curated in HTML. Contact uses phone links.
+
 # V4.3 — No R2
 
 - Worker name rqc; removed R2 binding and runtime operations.
