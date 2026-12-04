@@ -93,3 +93,6 @@ Reference-based public layout, service navigation, larger service imagery and RQ
 - Five-second user-selected video and screenshot-based hero.
 - Six image-led hover menu entries with keyboard and touch access.
 - Existing service pages and backend retained.
+
+## V6.6
+Compact Home and video controls; compact six-item dropdown; public-domain photo URLs and local fallback.
