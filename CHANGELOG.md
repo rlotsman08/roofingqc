@@ -59,3 +59,6 @@ Compatibility decision: Cloudflare Workers has a reported native PBKDF2 iteratio
 - Restored original catalog IDs and corrected detail-page logos. New concept images are used for matching seed records; no live database writes.
 - Removed fabricated fallback company posts; unavailable feed uses a compact status.
 - Syntax checks and 14 mocked backend tests passed; live deployment and browser rendering not verified.
+
+## V5.4
+Removed homepage secondary copy and badges, services/design/history introductory banners, duplicate documented-roof grid, and history search filters. Retained year selection, design catalog, permit details and staff APIs. Updated display mapping for legacy history images.
