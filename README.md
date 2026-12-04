@@ -36,3 +36,5 @@ Back up Neon first. Run `npm run setup` using the same DATABASE_URL as the deplo
 
 ### 3D design viewer (V5.6)
 The design configurator loads local OBJ meshes on demand; the selection thumbnails remain schematic. Drag the model or use arrow keys to orbit; use the zoom buttons or focused mouse wheel. The roof surface uses procedural shading and the profile preview uses geometric tile courses. These models are conceptual, not manufacturer CAD or structural designs. No external CDN, R2 bucket or database migration is needed. Regenerate geometry with `python scripts/generate-roof-models.py`.
+
+V5.8: Services and Designs use showroom-v58.js/css. Local visuals are illustrations; external real photographs were not downloaded due to DNS failure. Manufacturer links are independent references, not partnerships.

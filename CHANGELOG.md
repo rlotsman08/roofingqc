@@ -70,3 +70,6 @@ Removed homepage secondary copy and badges, services/design/history introductory
 
 ## V5.7
 Replaced 3D viewer with manual selection and right-side details. Added native color picker and hue slider. Real photo references link to external galleries; existing local illustrations explicitly labeled. Image downloads unavailable.
+
+## 5.8
+Architectural showroom layout, service detail dialogs, selectable design references and manufacturer visualizer links. No database changes.

@@ -24,3 +24,5 @@ V4.6: `npm run check` and all 14 existing mocked Worker test groups passed. The 
 All 14 existing mocked backend test groups and JavaScript syntax checks passed. Browser interaction/layout test attempted with Chromium and mock API server; local navigation returned ERR_BLOCKED_BY_ADMINISTRATOR, so rendered state and viewport behavior remain unverified. The release animation may be interrupted by navigation or immediate element replacement. No live deployment performed.
 
 V5.6: 14/14 existing backend tests passed; both changed JavaScript modules pass syntax validation; all 27 OBJ files parse into finite triangle buffers. Visual rendering requires WebGL on the client.
+
+V5.8: 14 existing backend tests passed; JavaScript syntax checked. Browser and deployed site not verified.
