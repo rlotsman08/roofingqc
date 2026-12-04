@@ -1,3 +1,10 @@
+## V6.8
+- Removed Home links from navigation across all pages; logo home links retained.
+- Removed homepage video control; muted looping playback respects reduced motion.
+
+## V6.7
+- Removed the Services dropdown footer note on Home, Services and About. Other service disclosures remain unchanged.
+
 # V6.0
 Fresh navy/ivory/copper company template; split hero, service-first homepage, roof-only reference imagery and mobile layouts. Existing APIs and account pages retained. Images are illustrative, not verified RQC photographs. Five competitor sites inspected; Tiger Team project page inaccessible.
 # V5.9 — Company introduction
