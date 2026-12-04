@@ -1,0 +1,19 @@
+{
+  "name": "rqc-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "setup": "node --env-file=.dev.vars scripts/setup.mjs",
+    "check": "node --check worker/index.js && node --check worker/crypto.js && node --check worker/improvements.js && node --check worker/verification.js && node --check scripts/setup.mjs && node --check public/site.js && node --check public/features.js && node --check public/account.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "version": "4.2.0"
+}
