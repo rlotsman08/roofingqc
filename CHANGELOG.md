@@ -67,3 +67,6 @@ Removed homepage secondary copy and badges, services/design/history introductory
 - Replaced main roof and profile SVG previews with local Wavefront OBJ geometry and depth-tested WebGL rendering.
 - Added nine roof shapes and 18 material-profile meshes, drag/keyboard rotation, zoom and reset.
 - Model geometry is illustrative and original; researched CC0 external downloads were unavailable. No third-party meshes bundled.
+
+## V5.7
+Replaced 3D viewer with manual selection and right-side details. Added native color picker and hue slider. Real photo references link to external galleries; existing local illustrations explicitly labeled. Image downloads unavailable.
