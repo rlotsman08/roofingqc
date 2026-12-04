@@ -8,6 +8,10 @@
   Cache-Control: no-cache
 /features.js
   Cache-Control: no-cache
+/showcase.js
+  Cache-Control: no-cache
+/*.json
+  Cache-Control: no-cache
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

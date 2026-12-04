@@ -9,3 +9,8 @@ const projects=JSON.parse(await readFile(new URL('../projects-seed.json',import.
 await db.query("UPDATE posts SET media='',media_type='article' WHERE media<>'' OR media_type<>'article'");
 await db.query("UPDATE catalog SET image='assets/tile.webp' WHERE image LIKE 'uploads/%'");
 await db.query("UPDATE projects SET image='assets/tile.webp',image_verified=false WHERE image LIKE 'uploads/%'");
+// V4.6: attach sourced metadata once to unchanged seed records, without restoring deleted items or changing publication status.
+const details=JSON.parse(await readFile(new URL('../public/permit-details.json',import.meta.url),'utf8'));
+await db.transaction([...Object.entries(details).map(([id,r])=>db.query("UPDATE projects SET permit=CASE WHEN permit='' OR (id='history-05' AND permit='23-1145') THEN $2 ELSE permit END, permit_date=$3, permit_address=$4, permit_value=$5, permit_fee=$6, permit_type=$7, building_type=$8 WHERE id=$1 AND (permit=$2 OR permit='' OR (id='history-05' AND permit='23-1145')) AND NOT EXISTS (SELECT 1 FROM initialized WHERE name='buildzoom-v46-enriched')",[id,r.permit,r.permit_date,r.permit_address,r.permit_value,r.permit_fee,r.permit_type,r.building_type])),db.query("INSERT INTO initialized(name) VALUES('buildzoom-v46-enriched') ON CONFLICT DO NOTHING")]);
+console.log('BuildZoom permit metadata migration complete.');
+await db.transaction([...items.filter(r=>r.kind==='design').map(r=>db.query("UPDATE catalog SET body=$2 WHERE id=$1 AND body='' AND NOT EXISTS (SELECT 1 FROM initialized WHERE name='design-v46-enriched')",[r.id,r.body])),db.query("INSERT INTO initialized(name) VALUES('design-v46-enriched') ON CONFLICT DO NOTHING")]);

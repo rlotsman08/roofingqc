@@ -59,7 +59,7 @@
     "title": "Spanish barrel tile",
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
-    "body": "",
+    "body": "Curved tile silhouette; compare the profile and finish with the existing architecture.",
     "image": "assets/tile.webp"
   },
   {
@@ -68,7 +68,7 @@
     "title": "Concrete tile",
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
-    "body": "",
+    "body": "Discuss tile weight and structural suitability before selecting a concrete product.",
     "image": "assets/concrete.webp"
   },
   {
@@ -77,7 +77,7 @@
     "title": "Mediterranean barrel tile",
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history.",
-    "body": "",
+    "body": "A curved tile appearance inspired by Mediterranean architecture. Compare samples before ordering.",
     "image": "assets/barrel.webp"
   },
   {
@@ -86,7 +86,7 @@
     "title": "San Antonio color inspiration",
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history. This color name appears in a 2025 Miami Lakes permit.",
-    "body": "",
+    "body": "The San Antonio color is named in permit RFR2024-2677: 4,853 sq ft of tile and flat roofing, finalized in 2025. Manufacturer and precise appearance are not established.",
     "image": "assets/barrel.webp"
   },
   {
@@ -95,7 +95,7 @@
     "title": "Polar White color inspiration",
     "category": "Tile",
     "summary": "Discuss tile profile, material, color, underlayment and roof structure. Tile reroofing is documented in company permit history. This color name appears in a 2025 Miami Lakes permit.",
-    "body": "",
+    "body": "The Polar White color is named in permit RFR2024-2675: 3,609 sq ft of tile and flat roofing with two skylights, finalized in 2025. Manufacturer and precise appearance are not established.",
     "image": "assets/polar.webp"
   },
   {
@@ -104,7 +104,7 @@
     "title": "Charcoal architectural shingle",
     "category": "Shingle",
     "summary": "Discuss shingle profile, color, ventilation and roof preparation. Shingle reroofing is documented in company permit history.",
-    "body": "",
+    "body": "Dark shingle reference; compare profile and color. Documented shingle replacements include Oakland Park in 2025.",
     "image": "assets/charcoal.webp"
   },
   {
@@ -113,7 +113,7 @@
     "title": "Warm brown shingle",
     "category": "Shingle",
     "summary": "Discuss shingle profile, color, ventilation and roof preparation. Shingle reroofing is documented in company permit history.",
-    "body": "",
+    "body": "Earth-tone shingle reference; discuss color and product approval.",
     "image": "assets/brown.webp"
   },
   {
@@ -122,7 +122,7 @@
     "title": "Slate-gray shingle",
     "category": "Shingle",
     "summary": "Discuss shingle profile, color, ventilation and roof preparation. Shingle reroofing is documented in company permit history.",
-    "body": "",
+    "body": "Gray shingle reference; compare texture and color with the property exterior.",
     "image": "assets/slate.webp"
   },
   {
@@ -131,7 +131,7 @@
     "title": "White low-slope roof",
     "category": "Flat",
     "summary": "Discuss drainage, roof slope, existing assembly and suitable membrane. Flat roofing is documented in combined reroof records.",
-    "body": "",
+    "body": "Light low-slope roof reference. Confirm membrane type and drainage with the contractor.",
     "image": "assets/whiteflat.webp"
   },
   {
@@ -140,7 +140,7 @@
     "title": "Light flat roof",
     "category": "Flat",
     "summary": "Discuss drainage, roof slope, existing assembly and suitable membrane. Flat roofing is documented in combined reroof records.",
-    "body": "",
+    "body": "Low-slope reference; discuss existing substrate, drainage and membrane selection.",
     "image": "assets/flat.webp"
   },
   {
@@ -149,7 +149,7 @@
     "title": "Tile + flat configuration",
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
-    "body": "",
+    "body": "Documented in Miami Lakes and Boca Raton in 2025. Discuss transitions between tile and flat sections.",
     "image": "assets/tileflat.webp"
   },
   {
@@ -158,7 +158,7 @@
     "title": "Shingle + flat configuration",
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
-    "body": "",
+    "body": "Documented in Sunrise and Margate. Discuss drainage and transitions between roof systems.",
     "image": "assets/shingleflat.webp"
   },
   {
@@ -167,7 +167,7 @@
     "title": "Tile roof with skylights",
     "category": "Combined",
     "summary": "Discuss roof transitions, drainage and the scope of work. Combined roofs and skylight work appear in company permit history.",
-    "body": "",
+    "body": "Two skylights appear in Miami Lakes permit RFR2024-2675. Confirm the proposed skylight model and installation scope.",
     "image": "assets/skylights.webp"
   }
 ]

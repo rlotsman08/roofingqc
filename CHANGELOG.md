@@ -15,3 +15,23 @@ Compatibility decision: Cloudflare Workers has a reported native PBKDF2 iteratio
 - Added RQC logo asset and showcase-style homepage/article feed.
 - Rebuilt Services, Designs, and History public pages with static fallbacks.
 - Added local posts.json and projects.json fallbacks so public pages still render without database content.
+
+## V4.5
+- Compact responsive homepage with title-only downward ticker, pause on hover/focus, accessible article dialog.
+- Optimized shared logo, restored Feedback navigation.
+- Safe DOM rendering rather than HTML interpolation of database content.
+- Public catalog and history distinguish empty successful responses from API failures; labeled bundled fallback, no fabricated posts.
+- Year filters with hover and selection effects; compact permit rows; design detail panel.
+- Existing backend tests passed (14 groups). Live URL DNS/access failed; local browser navigation blocked.
+
+## 4.6
+- Enriched all 20 public BuildZoom sample permits with dates, addresses, valuations, fees and permit classifications where available; preserved five previously collected municipal references.
+- Added missing permit identifiers and complete Margate identifier.
+- Added source-attributed score, activity, pricing distribution, experience and licensing data to the company profile, with address discrepancy disclosed.
+- Added expandable permit details and chronological ordering within each year; added individual design descriptions.
+- Added additive Neon schema and one-time metadata migration. No changes to R2-free architecture.
+
+## 4.7
+- Added a documented roof-system collection to Designs, with links to individual permit records and clear separation from illustrative designs.
+- Rechecked BuildZoom public sample; general gallery is not RQC work. No third-party gallery photos imported.
+- No database schema changes.

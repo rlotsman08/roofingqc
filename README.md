@@ -1,4 +1,4 @@
-# Roofing Quality Consulting — V4.3
+# Roofing Quality Consulting — V4.5
 
 Private website concept for RQC, with a lightweight multi-page frontend, one-screen homepage, Cloudflare Worker API, Neon PostgreSQL (no R2 required). No roofing customer testimonials are invented. Website feedback is separate. The historic records and design references must be approved by the company before public release.
 
@@ -27,3 +27,9 @@ Private website concept for RQC, with a lightweight multi-page frontend, one-scr
 - Live Workers, Neon, Turnstile and Resend integration, actual browser/mobile layout and Lighthouse tests remain outstanding. SQL migration needs a staging execution. No source package is certified production-secure.
 - rich-text editing, multi-image galleries, feedback email notifications, complete login history, global instantaneous cache invalidation, and a fully transactional audit trail are not implemented. Account and feedback search is page-local where provided. Catalog reads are bounded at 100 entries, history reads at 1000; larger catalogs need full server-side filtering. Posts are text only. Catalog and history items use bundled images. No payment or roofing contract flow. No fabricated historical customer reviews.
 - A lockfile and automated CI deployment must be added after dependencies can be installed. Deploy only after integration/security checks pass and company grants authorization.
+
+## V4.5 public page fixes
+The logo is compressed to WebP. The homepage uses a downward title-only ticker and a native article dialog. No sample posts are published. Catalog and project pages prefer live API data, honor empty responses, and show a clearly labeled bundled reference snapshot on request failures. Snapshots can be stale: remove or update bundled entries if public reference information changes. To resolve API failures, confirm the Worker runtime DATABASE_URL secret and run npm run setup against the same Neon database. Do not share credentials or reset the database. The Worker remains named rqc and does not require R2.
+
+### V4.6 — BuildZoom profile enrichment
+Back up Neon first. Run `npm run setup` using the same DATABASE_URL as the deployed Worker before pushing V4.6. The additive schema migration adds permit metadata and fills existing matching seed rows once without resurrecting deleted records or altering publication flags. New installations seed the enriched records. Historical source: https://www.buildzoom.com/contractor/roofing-quality-consulting-inc (reviewed December 5, 2026). Twenty sample permits are individually visible; five additional municipal references are retained from prior research. Aggregate activity and valuation figures are third-party snapshots, not live metrics, quotes, or completed-roof counts. Current office address and licensing must be independently confirmed. Historical imagery remains illustrative. New permit metadata is read-only in the existing management editor; core project fields remain editable. No R2 is needed.

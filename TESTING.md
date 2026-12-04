@@ -14,3 +14,8 @@ Local automated results: 13 Node test groups passed using a mock Neon adapter; J
 - Inspect Worker logs, cron execution and R2 storage cleanup, verify secrets never enter client assets, review production rate limits and dependency audit. Enable Cloudflare observability and appropriate security monitoring. Have a qualified reviewer test concurrency and access controls before public launch.
 
 Static verification: 35 HTML files; 485 local HTML and seed references checked; zero missing.
+
+## V4.5 validation
+JavaScript syntax and 14 existing mocked backend test groups passed. Attempted local Chromium integration tests, but navigation returned ERR_BLOCKED_BY_ADMINISTRATOR before the first page loaded. Live URL was inaccessible from the web tool and DNS resolution failed from the container. No live/browser visual verification claimed. Test in your staging environment: desktop/mobile viewport, ticker motion/hover/focus/pause, article close and Escape, year filters, catalog details, empty API responses and offline snapshot labeling.
+
+V4.6: `npm run check` and all 14 existing mocked Worker test groups passed. The 25 seed records include 20 BuildZoom metadata records; live Neon migration and browser layout were not tested. Metadata fields are read-only in the existing dashboard. Review the public business profile and source dates before launch.

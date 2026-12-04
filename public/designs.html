@@ -8,7 +8,7 @@
 </head>
 <body class="inner showcase-page">
   <header class="site-header solid-header">
-    <a class="brand brand-image" href="index.html"><img src="assets/logo-rqc.png" alt="Roofing Quality Consulting logo"/></a>
+    <a class="brand brand-image" href="index.html"><img src="assets/logo-rqc.webp" alt="Roofing Quality Consulting logo"/></a>
     <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav">
       <a href="index.html">Home</a>
@@ -16,7 +16,7 @@
       <a aria-current="page" href="designs.html">Designs</a>
       <a href="history.html">History</a>
       <a href="about.html">About</a>
-      <div class="navaccount" id="navaccount">
+      <a href="feedback.html">Feedback</a><div class="navaccount" id="navaccount">
         <a href="signin.html">Sign In</a>
         <a class="btn" href="signup.html">Sign Up</a>
       </div>
@@ -26,11 +26,18 @@
   <main class="showcase-main designs-layout">
     <section class="showcase-hero compact left">
       <p class="eyebrow light">Hollywood, Florida • Established 2020</p>
-      <h1>Roof Designs <em>We Offer</em></h1>
-      <p class="hero-summary narrow">Explore design suggestions inspired by the roof types Roofing Quality Consulting appears to support: tile, shingle, flat, combined systems, multifamily applications, and skylight-compatible roofs.</p>
-      <div class="design-filter-row" id="designFilters"></div>
-    </section>
+      <h1>Roof Designs &amp; <em>Project Experience</em></h1>
+      <p class="hero-summary narrow">Explore the roofing configurations documented in public permits, followed by illustrative design ideas to discuss with the company. Exact products and current availability require confirmation.</p>
+      
+    <p class="data-notice" id="dataNotice" role="status"></p></section>
 
+    <section class="evidence-section" aria-labelledby="evidenceTitle">
+      <div class="evidence-heading"><div><p class="eyebrow light">Documented experience</p><h2 id="evidenceTitle">Roof systems in the permit records</h2></div><a href="https://www.buildzoom.com/contractor/roofing-quality-consulting-inc" target="_blank" rel="noopener noreferrer">BuildZoom profile ↗</a></div>
+      <p>These records describe the work, not the exact installed appearance. Images are illustrative roofing references, not photographs of completed RQC projects.</p>
+      <p id="evidenceNotice" role="status"></p><div id="roofEvidence" class="evidence-grid" aria-live="polite"></div>
+      <p class="evidence-source">The public profile exposes a sample of 20 of 38 reported permits. Additional municipal references are included in the history. <a href="history.html">Browse all available records →</a></p>
+    </section>
+    <section class="inspiration-heading"><p class="eyebrow light">Reference collection</p><h2>Explore design inspiration</h2><p>Illustrations only. These are not a verified manufacturer or company product catalog.</p><div class="design-filter-row" id="designFilters"></div></section>
     <section class="designs-stage">
       <div class="designs-grid" id="designsGrid" aria-live="polite"></div>
       <aside class="design-detail glass-panel" id="designDetail">

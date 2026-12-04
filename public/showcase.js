@@ -1,301 +1,41 @@
-(function(){
-  const $ = (id) => document.getElementById(id);
-  const fmtDate = (value) => {
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
-  };
-
-  async function tryJSON(url){
-    const res = await fetch(url);
-    if(!res.ok) throw new Error('Request failed');
-    return res.json();
-  }
-
-  async function loadPostsData(){
-    try {
-      const data = await tryJSON('/api/posts?limit=10');
-      const items = Array.isArray(data.items) ? data.items : [];
-      return items.map(p => ({...p, created: p.created ? new Date(p.created * 1000).toISOString() : p.created}));
-    } catch {
-      return tryJSON('posts.json');
-    }
-  }
-
-  async function loadCatalogData(kind){
-    try {
-      const data = await tryJSON('/api/catalog?kind=' + encodeURIComponent(kind) + '&limit=100');
-      if(Array.isArray(data.items) && data.items.length) return data.items.filter(item => item.kind === kind);
-    } catch {}
-    const items = await tryJSON('catalog.json');
-    return items.filter(item => item.kind === kind);
-  }
-
-  async function loadProjectsData(){
-    try {
-      const first = await tryJSON('/api/projects?limit=100');
-      if (Array.isArray(first.items) && first.items.length) {
-        let items = [...first.items];
-        let offset = 100;
-        while (first.items && first.items.length === 100 && offset < 1000) {
-          const page = await tryJSON('/api/projects?limit=100&offset=' + offset);
-          if (!Array.isArray(page.items) || !page.items.length) break;
-          items = items.concat(page.items);
-          if (page.items.length < 100) break;
-          offset += 100;
-        }
-        return items;
-      }
-    } catch {}
-    return tryJSON('projects.json');
-  }
-
-  const serviceMeta = {
-    'Tile roofing': { icon:'◌', tags:['Clay & concrete','High wind rated','Long lifespan'] },
-    'Shingle roofing': { icon:'▤', tags:['Architectural options','Impact-resistant','Design variety'] },
-    'Flat roofing': { icon:'▭', tags:['TPO / PVC / Modified','Leak-conscious details','Low maintenance'] },
-    'Multifamily roofing': { icon:'▥', tags:['Communities & condos','Scalable planning','Durable systems'] },
-    'Combined roofing': { icon:'⬒', tags:['Mixed roof types','Integrated transitions','Optimized fit'] },
-    'Roofing with skylights': { icon:'☼', tags:['Natural light','Integrated flashing','Multiple styles'] }
-  };
-
-  const designMeta = {
-    'Spanish barrel tile': { material:'Clay or concrete barrel profile', colors:['Terracotta','Mission Red','Sand'], benefits:['Timeless Mediterranean curb appeal','Strong heat and UV resistance','Classic South Florida look'] },
-    'Concrete tile': { material:'Concrete tile profile', colors:['Tan','Warm beige','Stone gray'], benefits:['Solid profile options','Consistent appearance','Durable long-term roof surface'] },
-    'Mediterranean barrel tile': { material:'Mediterranean curved tile', colors:['Burnt clay','Warm earth','Coral'], benefits:['Elegant upscale style','Popular for Florida villas','Bold roofline presence'] },
-    'San Antonio color inspiration': { material:'Tile roofing with warm color blend', colors:['San Antonio','Terra blend','Sunset clay'], benefits:['Warm blended palette','Rich character','Pairs well with stucco exteriors'] },
-    'Polar White color inspiration': { material:'Reflective light tile finish', colors:['Polar White','Ivory','Cream'], benefits:['Bright clean look','High visual reflectance','Modern coastal aesthetic'] },
-    'Charcoal architectural shingle': { material:'Architectural asphalt shingles', colors:['Charcoal','Graphite','Shadow gray'], benefits:['Modern style','Versatile on many homes','Cost-conscious upgrade'] },
-    'Warm brown shingle': { material:'Architectural asphalt shingles', colors:['Brown','Weathered wood','Chestnut'], benefits:['Soft earth-toned look','Traditional curb appeal','Pairs with warm façades'] },
-    'Slate-gray shingle': { material:'Architectural asphalt shingles', colors:['Slate','Gray','Stone'], benefits:['Contemporary appearance','Works with neutral palettes','Popular residential choice'] },
-    'White low-slope roof': { material:'Low-slope membrane roof', colors:['White membrane','Light gray'], benefits:['Clean modern profile','Reflective surface','Appropriate for flat sections'] },
-    'Light flat roof': { material:'Low-slope membrane roof', colors:['Light gray','Soft white'], benefits:['Simple low-slope look','Performance-oriented surface','Works with modern forms'] },
-    'Tile + flat configuration': { material:'Mixed tile and flat roof system', colors:['Tile + light membrane'], benefits:['Fits complex roof geometry','Balanced function and style','Useful for mixed roof forms'] },
-    'Shingle + flat configuration': { material:'Mixed shingle and flat roof system', colors:['Shingle + light membrane'], benefits:['Practical mixed solution','Works with additions and low-slope sections','Flexible property fit'] },
-    'Tile roof with skylights': { material:'Tile roofing with skylight integration', colors:['Terracotta','Bronze','Warm clay'], benefits:['Natural light','Architectural interest','Design-focused roof upgrade'] }
-  };
-
-  function renderServices(items){
-    const root = $('servicesGrid');
-    if(!root) return;
-    const order = ['service-1','service-2','service-3','service-4','service-5','service-6'];
-    const sorted = [...items].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-    root.innerHTML = '';
-    for(const item of sorted){
-      const meta = serviceMeta[item.title] || { icon:'◆', tags:[item.category, 'Roofing support', 'Consultation'] };
-      const article = document.createElement('article');
-      article.className = 'service-card glass-card';
-      article.innerHTML = `
-        <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async"/>
-        <div class="service-copy">
-          <div class="service-title-row"><span class="service-icon">${meta.icon}</span><h3>${item.title}</h3></div>
-          <p>${item.body || item.summary}</p>
-          <div class="tag-row">${meta.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
-        </div>`;
-      root.append(article);
-    }
-  }
-
-  function renderDesignFilters(categories, active){
-    const root = $('designFilters');
-    if(!root) return;
-    root.innerHTML = '';
-    ['All', ...categories].forEach(category => {
-      const button = document.createElement('button');
-      button.className = 'filter-chip' + (category === active ? ' active' : '');
-      button.type = 'button';
-      button.textContent = category === 'All' ? 'All Designs' : category;
-      button.onclick = () => window.__setDesignFilter?.(category);
-      root.append(button);
-    });
-  }
-
-  function renderDesignDetail(item){
-    const root = $('designDetail');
-    if(!root || !item) return;
-    const meta = designMeta[item.title] || { material:item.category, colors:[item.category], benefits:[item.summary] };
-    root.innerHTML = `
-      <img class="design-detail-image" src="${item.image}" alt="${item.title}"/>
-      <p class="eyebrow light">${item.category} design</p>
-      <h3>${item.title}</h3>
-      <p>${item.summary}</p>
-      <div class="detail-grid">
-        <div>
-          <h4>Material & colors</h4>
-          <p>${meta.material}</p>
-          <div class="swatches">${meta.colors.map(color => `<span class="swatch-label">${color}</span>`).join('')}</div>
-        </div>
-        <div>
-          <h4>Why choose it</h4>
-          <ul>${meta.benefits.map(item => `<li>${item}</li>`).join('')}</ul>
-        </div>
-      </div>
-      <div class="detail-actions">
-        <a class="btn" href="tel:+17543411178">Use this design for my project →</a>
-      </div>`;
-  }
-
-  function mountDesigns(items){
-    const grid = $('designsGrid');
-    if(!grid) return;
-    let activeFilter = 'All';
-    let activeId = items[0]?.id;
-    const categories = [...new Set(items.map(item => item.category))];
-
-    function render(){
-      renderDesignFilters(categories, activeFilter);
-      grid.innerHTML = '';
-      const filtered = items.filter(item => activeFilter === 'All' || item.category === activeFilter);
-      if (!filtered.find(item => item.id === activeId)) activeId = filtered[0]?.id;
-      for(const item of filtered){
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'design-card' + (item.id === activeId ? ' active' : '');
-        card.innerHTML = `<img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async"/><span>${item.title}</span>`;
-        card.onclick = () => { activeId = item.id; render(); };
-        grid.append(card);
-      }
-      renderDesignDetail(filtered.find(item => item.id === activeId));
-    }
-    window.__setDesignFilter = (value) => { activeFilter = value; render(); };
-    render();
-  }
-
-  function mountHistory(records){
-    const list = $('historyList');
-    const yearPills = $('yearPills');
-    if(!list || !yearPills) return;
-    const years = [...new Set(records.map(item => item.year))].sort((a,b) => String(b).localeCompare(String(a)));
-    let activeYear = years.includes('2025') ? '2025' : years[0];
-
-    function createPill(label){
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'year-pill' + (label === activeYear ? ' active' : '');
-      b.textContent = label;
-      b.onclick = () => { activeYear = label; render(); };
-      return b;
-    }
-
-    function render(){
-      yearPills.innerHTML = '';
-      years.forEach(year => yearPills.append(createPill(year)));
-      const search = ($('historySearch')?.value || '').toLowerCase().trim();
-      const type = $('historyType')?.value || 'All';
-      const status = $('historyStatus')?.value || 'All';
-      const filtered = records.filter(item => {
-        const text = `${item.city} ${item.description} ${item.permit || ''} ${item.category} ${item.status}`.toLowerCase();
-        const statusOk = status === 'All' ? true : status === 'Complete' ? ['Complete','Final'].includes(item.status) : !['Complete','Final'].includes(item.status);
-        return item.year === activeYear && (!search || text.includes(search)) && (type === 'All' || item.category === type) && statusOk;
-      });
-      list.innerHTML = '';
-      if(!filtered.length){
-        list.innerHTML = '<p class="empty-state">No matching records were found for that year and filter combination.</p>';
-        return;
-      }
-      filtered.forEach((item, index) => {
-        const card = document.createElement('article');
-        card.className = 'history-item';
-        card.innerHTML = `
-          <div class="history-marker"><span>${String(index + 1).padStart(2,'0')}</span></div>
-          <img src="${item.image}" alt="${item.city} ${item.category} roof reference" loading="lazy" decoding="async"/>
-          <div class="history-copy">
-            <div class="history-line">
-              <h3>${item.city}</h3>
-              <span class="status-pill ${/Complete|Final/.test(item.status) ? 'complete' : 'other'}">${item.status}</span>
-            </div>
-            <p>${item.description}</p>
-            <div class="history-meta">
-              <span>${item.year}</span>
-              <span>${item.category}</span>
-              ${item.permit ? `<span>${item.permit}</span>` : '<span>Permit reference unavailable</span>'}
-            </div>
-            <div class="history-links">
-              <a href="tel:+17543411178">Discuss a similar roof →</a>
-              ${item.source ? `<a href="${item.source}" target="_blank" rel="noopener">Permit source ↗</a>` : ''}
-            </div>
-          </div>`;
-        list.append(card);
-      });
-    }
-
-    ['historySearch','historyType','historyStatus'].forEach(id => $(id)?.addEventListener(id === 'historySearch' ? 'input' : 'change', render));
-    render();
-  }
-
-  function mountHomepage(posts){
-    const ticker = $('postTicker');
-    const panel = $('postPanel');
-    if(!ticker || !panel) return;
-    let items = posts.length ? posts : [{ title:'No posts yet', body:'Company posts and roofing articles will appear here when published.', author:'Roofing Quality Consulting, Inc.', role:'system', created:new Date().toISOString() }];
-    let index = 0;
-    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer = null;
-
-    function panelRender(item){
-      $('postMeta').textContent = `${fmtDate(item.created)} • ${item.author || 'Roofing Quality Consulting, Inc.'}`;
-      $('postTitle').textContent = item.title;
-      $('postBody').innerHTML = (item.body || '').split(/\n+/).map(line => `<p>${line}</p>`).join('');
-      panel.classList.add('open');
-    }
-
-    function buildTicker(){
-      ticker.innerHTML = '';
-      const renderItems = items.concat(items.length > 1 ? items : []);
-      renderItems.forEach((item, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ticker-item' + (i % items.length === index ? ' active' : '');
-        btn.textContent = item.title;
-        btn.onclick = () => {
-          index = i % items.length;
-          updateTicker();
-          panelRender(items[index]);
-        };
-        ticker.append(btn);
-      });
-    }
-
-    function updateTicker(skipTransition){
-      const itemHeight = 72;
-      if (skipTransition) ticker.classList.add('no-transition'); else ticker.classList.remove('no-transition');
-      ticker.style.transform = `translateY(${-index * itemHeight}px)`;
-      [...ticker.children].forEach((child, childIndex) => {
-        child.classList.toggle('active', childIndex % items.length === index);
-      });
-    }
-
-    function step(direction = 1){
-      index += direction;
-      if(index < 0){ index = items.length - 1; }
-      if(index >= items.length){ index = 0; }
-      updateTicker();
-    }
-
-    function resetTimer(){
-      clearInterval(timer);
-      if(!paused && items.length > 1){
-        timer = setInterval(() => step(1), 3200);
-      }
-    }
-
-    $('tickerUp')?.addEventListener('click', () => { step(-1); resetTimer(); });
-    $('tickerDown')?.addEventListener('click', () => { step(1); resetTimer(); });
-    $('tickerViewport')?.addEventListener('mouseenter', () => { paused = true; resetTimer(); });
-    $('tickerViewport')?.addEventListener('mouseleave', () => { paused = false; resetTimer(); });
-    $('closePanel')?.addEventListener('click', () => panel.classList.remove('open'));
-
-    buildTicker();
-    updateTicker(true);
-    panelRender(items[0]);
-    resetTimer();
-  }
-
-  loadPostsData().then(mountHomepage).catch(() => {});
-  loadCatalogData('service').then(renderServices).catch(() => {});
-  loadCatalogData('design').then(mountDesigns).catch(() => {});
-  loadProjectsData().then(mountHistory).catch(() => {
-    const list = $('historyList');
-    if(list) list.innerHTML = '<p class="empty-state">Could not load current records.</p>';
-  });
+(()=>{'use strict';
+const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
+const btn=(t,fn,cls)=>{const n=el('button',t,cls);n.type='button';n.addEventListener('click',fn);return n};
+const link=(t,url)=>{const n=el('a',t);n.href=url;return n};
+const image=(r)=>{const n=el('img');n.src=/^assets\/[\w-]+\.(webp|png|jpg|jpeg)$/.test(r.image||'')?r.image:'assets/tile.webp';n.alt='Illustrative '+(r.title||r.category||'roof')+' reference';n.loading='lazy';n.decoding='async';return n};
+async function json(url){const res=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error('HTTP '+res.status);return res.json()}
+async function live(url){const data=await json('/api/'+url);if(!Array.isArray(data.items))throw Error('Invalid response');return data.items}
+function notice(t){if($('dataNotice'))$('dataNotice').textContent=t}
+async function records(url,backup){try{return await live(url)}catch{notice('Live records temporarily unavailable. Showing the bundled reference snapshot; recent changes may not be reflected.');return json(backup)}}
+function empty(root,t){root.replaceChildren(el('p',t,'empty-state'))}
+function service(r){const c=el('article',null,'service-card glass-card'),b=el('div',null,'service-copy');b.append(el('h3',r.title),el('p',r.summary),el('p',r.body),el('small','Illustrative reference · confirm current availability'),link('Discuss service →','tel:+17543411178'));c.append(image(r),b);return c}
+async function services(){const root=$('servicesGrid');empty(root,'Loading services…');const rows=(await records('catalog?kind=service&limit=100','catalog.json')).filter(r=>r.kind==='service');root.replaceChildren(...rows.map(service));if(!rows.length)empty(root,'No services currently published.')}
+async function designs(){const root=$('designsGrid'),panel=$('designDetail'),filters=$('designFilters');empty(root,'Loading designs…');const rows=(await records('catalog?kind=design&limit=100','catalog.json')).filter(r=>r.kind==='design');let active='All',selected=null;const categories=['All',...new Set(rows.map(r=>r.category))];
+function detail(r){panel.replaceChildren(image(r),el('p',r.category,'eyebrow light'),el('h3',r.title),el('p',r.summary),el('p',r.body||'Discuss material selection and installation requirements with RQC.'),el('p','Illustrative reference, not an approved product catalog.','note'));const a=link('Discuss this design →','tel:+17543411178');a.className='btn';panel.append(a);panel.hidden=false}
+function render(){const shown=rows.filter(r=>active==='All'||r.category===active);filters.replaceChildren(...categories.map(x=>{const b=btn(x==='All'?'All designs':x,()=>{active=x;selected=null;render()},'filter-chip'+(active===x?' active':''));b.setAttribute('aria-pressed',String(active===x));return b}));root.replaceChildren();panel.hidden=true;for(const r of shown){const b=btn('',()=>{selected=r.id;detail(r);root.querySelectorAll('button').forEach(x=>{const on=x.dataset.id===selected;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});if(matchMedia('(max-width:700px)').matches)panel.scrollIntoView({block:'nearest'})},'design-card');b.dataset.id=r.id;b.setAttribute('aria-pressed','false');b.append(image(r),el('span',r.title+' →'));root.append(b)}if(!shown.length)empty(root,'No designs currently published.')}render()}
+async function history(){const root=$('historyList'),pills=$('yearPills');empty(root,'Loading project records…');let all;try{all=await live('projects?limit=100&offset=0');for(let offset=100;all.length===offset&&offset<10000;offset+=100){const more=await live('projects?limit=100&offset='+offset);all.push(...more);if(more.length<100)break}}catch{all=await json('projects.json');notice('Live records temporarily unavailable. Showing bundled historical permit references.')}const years=[...new Set(['2020','2021','2022','2023','2024','2025','2026',...all.map(r=>String(r.year))])].sort((a,b)=>a==='Undated'?1:b==='Undated'?-1:a.localeCompare(b));const params=new URLSearchParams(location.search);let year=years.includes(params.get('year'))?params.get('year'):all.some(r=>String(r.year)==='2025')?'2025':years[0];if(params.has('permit'))$('historySearch').value=params.get('permit');const buttons=years.map(y=>{const b=btn(y,()=>{year=y;render()},'year-pill');pills.append(b);return b});
+function render(){buttons.forEach((b,i)=>{b.classList.toggle('active',years[i]===year);b.setAttribute('aria-pressed',String(years[i]===year))});const s=$('historySearch').value.toLowerCase().trim(),type=$('historyType').value,status=$('historyStatus').value;const rows=all.filter(r=>String(r.year)===year&&[r.city,r.description,r.permit,r.category,r.status,r.permit_address,r.permit_date].join(' ').toLowerCase().includes(s)&&(type==='All'||r.category===type)&&(status==='All'||(['Complete','Final'].includes(r.status)===(status==='Complete'))));rows.sort((a,b)=>String(b.permit_date||'').localeCompare(String(a.permit_date||'')));$('historyHeading').textContent=year+' · '+rows.length+' permit references';root.replaceChildren();if(!rows.length){empty(root,year==='2020'?'Company incorporated June 5, 2020. No matching permit records in the available dataset.':'No matching records in the available dataset.');return}for(const r of rows){const card=el('article',null,'history-item'),body=el('div',null,'history-copy'),head=el('div',null,'history-line');head.append(el('h3',r.city),el('span',r.status,'status-pill '+(['Complete','Final'].includes(r.status)?'complete':'other')));body.append(head,el('p',r.description),el('small',[r.category,r.permit?'Permit '+r.permit:'Permit number unavailable','Illustrative image'].join(' · ')));const details=el('details',null,'permit-details');details.append(el('summary','Permit details'));const dl=el('dl');for(const [label,value] of [['Permit date',r.permit_date],['Property address',r.permit_address],['Reported valuation',r.permit_value!=null?'$'+Number(r.permit_value).toLocaleString('en-US'):null],['Permit fee',r.permit_fee!=null?'$'+Number(r.permit_fee).toLocaleString('en-US'):null],['Permit type',r.permit_type],['Building type',r.building_type]]){dl.append(el('dt',label),el('dd',value||'Not available'))}details.append(dl);body.append(details);if(/^https:\/\//.test(r.source||'')){const a=link('View permit source ↗',r.source);a.target='_blank';a.rel='noopener noreferrer';body.append(el('br'),a)}card.append(image(r),body);root.append(card)}}['historySearch','historyType','historyStatus'].forEach(id=>$(id).addEventListener(id==='historySearch'?'input':'change',render));render()}
+async function roofEvidence(){
+ const root=$('roofEvidence');empty(root,'Loading documented roof systems…');let all=[];
+ try{for(let offset=0;offset<10000;offset+=100){const page=await live('projects?limit=100&offset='+offset);all.push(...page);if(page.length<100)break}}
+ catch{all=await json('projects.json');$('evidenceNotice').textContent='Live records temporarily unavailable. Showing the bundled permit snapshot.'}
+ const groups=[
+ ['Polar White · tile, flat and skylights','polar.webp',r=>/polar white/i.test(r.description)],
+ ['San Antonio · tile and flat','barrel.webp',r=>/san antonio/i.test(r.description)],
+ ['Multifamily tile reroof','service1.webp',r=>/multifamily/i.test(r.description)],
+ ['Residential tile reroof','tile.webp',r=>r.category==='Tile'&&!/multifamily/i.test(r.description)],
+ ['Shingle reroof','charcoal.webp',r=>r.category==='Shingle'],
+ ['Shingle and flat reroof','shingleflat.webp',r=>r.category==='Combined'&&/shingle/i.test(r.description)],
+ ['Tile and flat reroof','tileflat.webp',r=>r.category==='Combined'&&/tile/i.test(r.description)&&!/polar white|san antonio/i.test(r.description)]
+ ];
+ root.replaceChildren();const used=new Set();
+ for(const [title,asset,match] of groups){const rows=all.filter(match);if(!rows.length)continue;rows.forEach(r=>used.add(r.id));const card=el('article',null,'evidence-card');card.append(image({image:'assets/'+asset,title}),el('h3',title),el('p',rows.length+' permit reference'+(rows.length===1?'':'s')));const detail=el('details');detail.append(el('summary','View documented work'));for(const r of rows){const row=el('div',null,'evidence-record');row.append(el('strong',r.city+' · '+r.year),el('p',r.description),el('small',r.status+' · '+(r.permit||'Permit ID unavailable')),link('Open history record →','history.html?'+new URLSearchParams({year:String(r.year),permit:r.permit||r.city})));detail.append(row)}card.append(detail);root.append(card)}
+ const rest=all.filter(r=>!used.has(r.id));if(rest.length){const card=el('article',null,'evidence-card');card.append(el('h3','Other documented work'));for(const r of rest)card.append(link(r.city+' · '+r.description,'history.html?'+new URLSearchParams({year:String(r.year),permit:r.permit||r.city})),el('br'));root.append(card)}
+ if(!all.length)empty(root,'No project records currently published.');
+}
+async function homepage(){const ticker=$('postTicker'),view=$('tickerViewport'),dialog=$('postPanel'),pause=$('tickerPause'),msg=$('postNotice');let items=[],paused=matchMedia('(prefers-reduced-motion: reduce)').matches,refreshing=false;function sync(){ticker.classList.toggle('paused',paused||dialog.open||document.hidden);pause.textContent=paused?'Play feed':'Pause feed';pause.setAttribute('aria-pressed',String(paused))}function article(p){$('postTitle').textContent=p.title;$('postMeta').textContent=[p.created?new Date(Number(p.created)*1000).toLocaleDateString():'',p.author,p.role].filter(Boolean).join(' · ');$('postBody').textContent=p.body||'';dialog.showModal();sync()}
+function render(){ticker.replaceChildren();ticker.classList.toggle('moving',items.length>1);msg.textContent=items.length?'':'No company posts published yet.';pause.disabled=items.length<2;$('tickerUp').disabled=$('tickerDown').disabled=items.length<2;if(!items.length)return;const count=items.length===1?1:Math.max(1,Math.ceil(8/items.length));for(let copy=0;copy<(items.length===1?1:2);copy++){const group=el('div',null,'ticker-group');for(let repeat=0;repeat<count;repeat++)for(const p of items){const b=btn(p.title,()=>article(p),'ticker-item');if(copy||repeat)b.tabIndex=-1;group.append(b)}ticker.append(group)}ticker.style.setProperty('--feed-duration',Math.max(24,count*items.length*4)+'s');sync()}
+async function refresh(){if(refreshing||dialog.open||document.hidden||view.matches(':hover')||view.contains(document.activeElement))return;refreshing=true;try{const next=await live('posts?limit=10');if(JSON.stringify(next)!==JSON.stringify(items)){items=next;render()}else if(!items.length)msg.textContent='No company posts published yet.'}catch{msg.textContent='Company updates temporarily unavailable.'}finally{refreshing=false}}
+pause.onclick=()=>{paused=!paused;sync()};$('closePanel').onclick=()=>dialog.close();dialog.addEventListener('close',sync);document.addEventListener('visibilitychange',sync);for(const [id,direction] of [['tickerUp',-1],['tickerDown',1]])$(id).onclick=()=>{if(items.length<2)return;paused=true;items=direction===1?[...items.slice(1),items[0]]:[items.at(-1),...items.slice(0,-1)];render()};render();await refresh();setInterval(refresh,60000)}
+for(const [id,fn] of [['servicesGrid',services],['designsGrid',designs],['roofEvidence',roofEvidence],['historyList',history],['postTicker',homepage]])if($(id))fn().catch(()=>empty($(id),'Content is temporarily unavailable. Please try again later.'));
 })();
